@@ -8,16 +8,21 @@ public class Main {
         DatabaseConnection.setupDatabase();
         
         StudentDao studentDao = new StudentDao();
+        TeacherDao teacherDao = new TeacherDao();
         Scanner scanner = new Scanner(System.in);
         int choice = 0;
         
-        while (choice != 5) {
-            System.out.println("\n===== Student Management System =====");
+        while (choice != 9) {
+            System.out.println("\n===== School Management System =====");
             System.out.println("1. Add Student");
             System.out.println("2. Fetch Student by ID");
             System.out.println("3. Delete Student");
-            System.out.println("4. Update Student (Bonus Task)");
-            System.out.println("5. Exit");
+            System.out.println("4. Update Student");
+            System.out.println("5. Add Teacher");
+            System.out.println("6. Fetch Teacher by ID");
+            System.out.println("7. Delete Teacher");
+            System.out.println("8. Update Teacher");
+            System.out.println("9. Exit");
             System.out.print("Enter your choice: ");
             
             if (scanner.hasNextInt()) {
@@ -68,8 +73,52 @@ public class Main {
                         Student updatedStudent = new Student(newName, newEmail, newAddress, newPhone);
                         studentDao.updateStudent(updateId, updatedStudent);
                         break;
-                        
+
                     case 5:
+                        System.out.print("Enter Teacher Full Name: ");
+                        String tName = scanner.nextLine();
+                        System.out.print("Enter Teacher Email: ");
+                        String tEmail = scanner.nextLine();
+                        System.out.print("Enter Department: ");
+                        String tDepartment = scanner.nextLine();
+                        System.out.print("Enter Phone Number: ");
+                        String tPhone = scanner.nextLine();
+                        
+                        Teacher newTeacher = new Teacher(tName, tEmail, tDepartment, tPhone);
+                        teacherDao.addTeacher(newTeacher);
+                        break;
+                        
+                    case 6:
+                        System.out.print("Enter Teacher ID to fetch: ");
+                        int tSearchId = scanner.nextInt();
+                        teacherDao.getTeacherById(tSearchId);
+                        break;
+                        
+                    case 7:
+                        System.out.print("Enter Teacher ID to delete: ");
+                        int tDeleteId = scanner.nextInt();
+                        teacherDao.deleteTeacher(tDeleteId);
+                        break;
+                        
+                    case 8:
+                        System.out.print("Enter Teacher ID to update: ");
+                        int tUpdateId = scanner.nextInt();
+                        scanner.nextLine(); // Consume newline
+                        
+                        System.out.print("Enter New Full Name: ");
+                        String tNewName = scanner.nextLine();
+                        System.out.print("Enter New Email: ");
+                        String tNewEmail = scanner.nextLine();
+                        System.out.print("Enter New Department: ");
+                        String tNewDepartment = scanner.nextLine();
+                        System.out.print("Enter New Phone Number: ");
+                        String tNewPhone = scanner.nextLine();
+                        
+                        Teacher updatedTeacher = new Teacher(tNewName, tNewEmail, tNewDepartment, tNewPhone);
+                        teacherDao.updateTeacher(tUpdateId, updatedTeacher);
+                        break;
+                        
+                    case 9:
                         System.out.println("Exiting the system. Goodbye!");
                         break;
                         

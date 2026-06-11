@@ -30,11 +30,11 @@ public class DatabaseConnection {
             System.err.println("Error setting up database: " + e.getMessage());
         }
 
-        // Step 2: Connect to the 'student_management' database to create the 'students' table
+        // Step 2: Connect to the 'student_management' database to create the 'students' and 'teachers' tables
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
              
-            String createTableSql = "CREATE TABLE IF NOT EXISTS students (" +
+            String createStudentsTableSql = "CREATE TABLE IF NOT EXISTS students (" +
                     "id SERIAL PRIMARY KEY, " +
                     "full_name VARCHAR(100) NOT NULL, " +
                     "email VARCHAR(100) UNIQUE, " +
@@ -42,7 +42,17 @@ public class DatabaseConnection {
                     "phone_number VARCHAR(20), " +
                     "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP" +
                     ")";
-            stmt.executeUpdate(createTableSql);
+            stmt.executeUpdate(createStudentsTableSql);
+
+            String createTeachersTableSql = "CREATE TABLE IF NOT EXISTS teachers (" +
+                    "id SERIAL PRIMARY KEY, " +
+                    "full_name VARCHAR(100) NOT NULL, " +
+                    "email VARCHAR(100) UNIQUE, " +
+                    "department VARCHAR(255), " +
+                    "phone_number VARCHAR(20), " +
+                    "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP" +
+                    ")";
+            stmt.executeUpdate(createTeachersTableSql);
         } catch (SQLException e) {
             System.err.println("Error setting up table: " + e.getMessage());
         }
