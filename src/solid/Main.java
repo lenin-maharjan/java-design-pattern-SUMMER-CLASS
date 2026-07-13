@@ -1,4 +1,5 @@
 
+package solid;
 
 interface Book {
     void gotBookDetails();

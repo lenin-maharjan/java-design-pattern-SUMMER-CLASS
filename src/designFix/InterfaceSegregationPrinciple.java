@@ -1,3 +1,5 @@
+package designFix;
+
 // ❌ INCORRECT - Violates ISP (Interface Segregation Principle)
 // Printer is forced to implement scan() even though it doesn't need it
 interface Machine {
